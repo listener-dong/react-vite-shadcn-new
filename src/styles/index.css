@@ -38,6 +38,29 @@
   }
 }
 
+/* ===== Theme Transition Animation ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 默认情况：新视图在下层，旧视图在上层 */
+::view-transition-old(root) {
+  z-index: 9999;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* 切换到暗色模式时：新视图在上层 */
+html.dark::view-transition-old(root) {
+  z-index: 1;
+}
+html.dark::view-transition-new(root) {
+  z-index: 9999;
+}
+
 @utility container {
   margin-inline: auto;
   padding-inline: 2rem;

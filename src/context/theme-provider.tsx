@@ -18,7 +18,7 @@ type ThemeProviderState = {
   defaultTheme: Theme
   resolvedTheme: ResolvedTheme
   theme: Theme
-  setTheme: (theme: Theme) => void
+  setTheme: (theme: Theme, event?: React.MouseEvent) => void
   resetTheme: () => void
 }
 
@@ -31,6 +31,68 @@ const initialState: ThemeProviderState = {
 }
 
 const ThemeContext = createContext<ThemeProviderState>(initialState)
+
+/**
+ * 使用 View Transitions API 实现主题切换动画
+ * 从点击位置向外扩散的圆形动画效果
+ */
+function toggleThemeWithTransition(
+  event: React.MouseEvent | undefined,
+  isDarkMode: boolean,
+  toggleFn: () => void
+) {
+  // 如果浏览器不支持 View Transitions API，直接切换
+  if (
+    !document.startViewTransition ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    toggleFn()
+    return
+  }
+
+  // 获取点击位置，如果没有事件则使用屏幕中心
+  const x = event?.clientX ?? window.innerWidth / 2
+  const y = event?.clientY ?? window.innerHeight / 2
+
+  // 计算最大半径（从点击位置到最远角落的距离）
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  )
+
+  // 启动 View Transition
+  const transition = document.startViewTransition(() => {
+    toggleFn()
+  })
+
+  // 等待伪元素创建完成后添加动画
+  transition.ready.then(() => {
+    // isDarkMode 是切换前的状态
+    // 切换到暗色模式（isDarkMode=false）：新视图圆形展开
+    // 切换到亮色模式（isDarkMode=true）：旧视图圆形收缩
+    const clipPath = isDarkMode
+      ? [
+          `circle(${endRadius}px at ${x}px ${y}px)`,
+          `circle(0px at ${x}px ${y}px)`
+        ]
+      : [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${endRadius}px at ${x}px ${y}px)`
+        ]
+
+    document.documentElement.animate(
+      { clipPath },
+      {
+        duration: 400,
+        easing: 'ease-in-out',
+        fill: 'forwards',
+        pseudoElement: isDarkMode
+          ? '::view-transition-old(root)'
+          : '::view-transition-new(root)'
+      }
+    )
+  })
+}
 
 export function ThemeProvider({
   children,
@@ -75,9 +137,14 @@ export function ThemeProvider({
     return () => mediaQuery.removeEventListener('change', handleChange)
   }, [theme, resolvedTheme])
 
-  const setTheme = (theme: Theme) => {
-    setCookie(storageKey, theme, THEME_COOKIE_MAX_AGE)
-    _setTheme(theme)
+  const setTheme = (newTheme: Theme, event?: React.MouseEvent) => {
+    // 在切换前判断当前是否是暗色模式
+    const isDarkMode = document.documentElement.classList.contains('dark')
+
+    toggleThemeWithTransition(event, isDarkMode, () => {
+      setCookie(storageKey, newTheme, THEME_COOKIE_MAX_AGE)
+      _setTheme(newTheme)
+    })
   }
 
   const resetTheme = () => {
