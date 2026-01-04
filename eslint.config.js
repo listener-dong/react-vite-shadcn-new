@@ -94,7 +94,6 @@ export default defineConfig(
       '@typescript-eslint/no-non-null-assertion': 'warn',
 
       // 通用规则
-      'no-console': ['error', { allow: ['warn', 'error'] }],
       'no-duplicate-imports': 'error',
       'no-debugger': 'error',
       eqeqeq: ['error', 'always', { null: 'ignore' }],

@@ -32,7 +32,7 @@ export const sidebarData: SidebarData = {
   },
   teams: [
     {
-      name: 'Shadcn Admin',
+      name: 'Kymo Admin',
       logo: Command,
       plan: 'Vite + ShadcnUI'
     },

@@ -48,6 +48,7 @@ pnpm preview
 | -------------------- | ------------------------ |
 | `pnpm dev`           | 启动开发服务器           |
 | `pnpm build`         | 构建生产版本             |
+| `pnpm analyze`       | 构建并生成打包分析报告   |
 | `pnpm preview`       | 预览生产构建             |
 | `pnpm lint`          | 运行 ESLint 检查         |
 | `pnpm format`        | 使用 Prettier 格式化代码 |

@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm dev           # 启动开发服务器
 pnpm build         # 构建生产版本 (tsc -b && vite build)
+pnpm analyze       # 构建并生成打包分析报告
 pnpm lint          # 运行 ESLint
 pnpm format        # 使用 Prettier 格式化代码
 pnpm format:check  # 检查代码格式
