@@ -13,6 +13,8 @@ import { handleServerError } from '@/lib/handle-server-error'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
+// i18n 初始化
+import './i18n'
 // 自动生成的路由
 import { routeTree } from './routeTree.gen'
 // 样式

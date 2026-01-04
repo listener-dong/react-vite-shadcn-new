@@ -1,0 +1,17 @@
+{
+  "title": "仪表盘",
+  "overview": "概览",
+  "analytics": "分析",
+  "reports": "报告",
+  "notifications": "通知",
+  "customers": "客户",
+  "products": "产品",
+  "totalRevenue": "总收入",
+  "subscriptions": "订阅",
+  "sales": "销售",
+  "activeNow": "当前活跃",
+  "recentSales": "最近销售",
+  "salesThisMonth": "本月销售 {{count}} 笔",
+  "fromLastMonth": "较上月 {{value}}",
+  "sincLastHour": "较上小时 +{{count}}"
+}

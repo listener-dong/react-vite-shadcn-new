@@ -1,0 +1,17 @@
+{
+  "title": "Dashboard",
+  "overview": "Overview",
+  "analytics": "Analytics",
+  "reports": "Reports",
+  "notifications": "Notifications",
+  "customers": "Customers",
+  "products": "Products",
+  "totalRevenue": "Total Revenue",
+  "subscriptions": "Subscriptions",
+  "sales": "Sales",
+  "activeNow": "Active Now",
+  "recentSales": "Recent Sales",
+  "salesThisMonth": "You made {{count}} sales this month",
+  "fromLastMonth": "{{value}} from last month",
+  "sincLastHour": "+{{count}} since last hour"
+}
