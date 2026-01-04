@@ -153,9 +153,7 @@ export function Apps() {
               className='rounded-lg border p-4 hover:shadow-md'
             >
               <div className='mb-8 flex items-center justify-between'>
-                <div
-                  className={`flex size-10 items-center justify-center rounded-lg bg-muted p-2`}
-                >
+                <div className='flex size-10 items-center justify-center rounded-lg bg-muted p-2'>
                   {app.logo}
                 </div>
                 <Button
