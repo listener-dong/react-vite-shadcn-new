@@ -8,7 +8,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
+  SelectValue
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { ConfigDrawer } from '@/components/config-drawer'
@@ -26,14 +26,14 @@ type AppType = 'all' | 'connected' | 'notConnected'
 const appText = new Map<AppType, string>([
   ['all', 'All Apps'],
   ['connected', 'Connected'],
-  ['notConnected', 'Not Connected'],
+  ['notConnected', 'Not Connected']
 ])
 
 export function Apps() {
   const {
     filter = '',
     type = 'all',
-    sort: initSort = 'asc',
+    sort: initSort = 'asc'
   } = route.useSearch()
   const navigate = route.useNavigate()
 
@@ -61,8 +61,8 @@ export function Apps() {
     navigate({
       search: (prev) => ({
         ...prev,
-        filter: e.target.value || undefined,
-      }),
+        filter: e.target.value || undefined
+      })
     })
   }
 
@@ -71,8 +71,8 @@ export function Apps() {
     navigate({
       search: (prev) => ({
         ...prev,
-        type: value === 'all' ? undefined : value,
-      }),
+        type: value === 'all' ? undefined : value
+      })
     })
   }
 

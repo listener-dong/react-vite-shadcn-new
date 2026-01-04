@@ -9,15 +9,15 @@ export default defineConfig({
   plugins: [
     tanstackRouter({
       target: 'react',
-      autoCodeSplitting: true,
+      autoCodeSplitting: true
     }),
     react(),
-    tailwindcss(),
+    tailwindcss()
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
+      '@': path.resolve(__dirname, './src')
+    }
   },
   test: {
     globals: true,
@@ -34,8 +34,8 @@ export default defineConfig({
         'src/components/ui/',
         '**/*.d.ts',
         '**/*.config.*',
-        '**/routeTree.gen.ts',
-      ],
-    },
-  },
+        '**/routeTree.gen.ts'
+      ]
+    }
+  }
 })

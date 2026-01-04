@@ -10,7 +10,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
+  DialogTitle
 } from '@/components/ui/dialog'
 import {
   Form,
@@ -18,7 +18,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
@@ -26,12 +26,12 @@ const formSchema = z.object({
   file: z
     .instanceof(FileList)
     .refine((files) => files.length > 0, {
-      message: 'Please upload a file',
+      message: 'Please upload a file'
     })
     .refine(
       (files) => ['text/csv'].includes(files?.[0]?.type),
       'Please upload csv format.'
-    ),
+    )
 })
 
 type TaskImportDialogProps = {
@@ -41,11 +41,11 @@ type TaskImportDialogProps = {
 
 export function TasksImportDialog({
   open,
-  onOpenChange,
+  onOpenChange
 }: TaskImportDialogProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { file: undefined },
+    defaultValues: { file: undefined }
   })
 
   const fileRef = form.register('file')
@@ -57,7 +57,7 @@ export function TasksImportDialog({
       const fileDetails = {
         name: file[0].name,
         size: file[0].size,
-        type: file[0].type,
+        type: file[0].type
       }
       showSubmittedData(fileDetails, 'You have imported the following file:')
     }

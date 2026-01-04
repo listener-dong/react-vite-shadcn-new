@@ -15,19 +15,19 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
 
 const formSchema = z.object({
   email: z.email({
-    error: (iss) => (iss.input === '' ? 'Please enter your email' : undefined),
+    error: (iss) => (iss.input === '' ? 'Please enter your email' : undefined)
   }),
   password: z
     .string()
     .min(1, 'Please enter your password')
-    .min(7, 'Password must be at least 7 characters long'),
+    .min(7, 'Password must be at least 7 characters long')
 })
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
@@ -47,8 +47,8 @@ export function UserAuthForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: '',
-      password: '',
-    },
+      password: ''
+    }
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
@@ -64,7 +64,7 @@ export function UserAuthForm({
           accountNo: 'ACC001',
           email: data.email,
           role: ['user'],
-          exp: Date.now() + 24 * 60 * 60 * 1000, // 24 hours from now
+          exp: Date.now() + 24 * 60 * 60 * 1000 // 24 hours from now
         }
 
         // Set user and access token
@@ -77,7 +77,7 @@ export function UserAuthForm({
 
         return `Welcome back, ${data.email}!`
       },
-      error: 'Error',
+      error: 'Error'
     })
   }
 

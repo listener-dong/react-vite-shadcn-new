@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import {
   Collapsible,
   CollapsibleContent,
-  CollapsibleTrigger,
+  CollapsibleTrigger
 } from '@/components/ui/collapsible'
 import {
   SidebarGroup,
@@ -15,7 +15,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-  useSidebar,
+  useSidebar
 } from '@/components/ui/sidebar'
 import { Badge } from '../ui/badge'
 import {
@@ -24,13 +24,13 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  DropdownMenuTrigger
 } from '../ui/dropdown-menu'
 import {
   type NavCollapsible,
   type NavItem,
   type NavLink,
-  type NavGroup as NavGroupProps,
+  type NavGroup as NavGroupProps
 } from './types'
 
 export function NavGroup({ title, items }: NavGroupProps) {
@@ -83,7 +83,7 @@ function SidebarMenuLink({ item, href }: { item: NavLink; href: string }) {
 
 function SidebarMenuCollapsible({
   item,
-  href,
+  href
 }: {
   item: NavCollapsible
   href: string
@@ -129,7 +129,7 @@ function SidebarMenuCollapsible({
 
 function SidebarMenuCollapsedDropdown({
   item,
-  href,
+  href
 }: {
   item: NavCollapsible
   href: string

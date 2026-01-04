@@ -5,12 +5,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 常用命令
 
 ```bash
-pnpm dev          # 启动开发服务器
-pnpm build        # 构建生产版本 (tsc -b && vite build)
-pnpm lint         # 运行 ESLint
-pnpm format       # 使用 Prettier 格式化代码
-pnpm format:check # 检查代码格式
-pnpm knip         # 检测未使用的代码
+pnpm dev           # 启动开发服务器
+pnpm build         # 构建生产版本 (tsc -b && vite build)
+pnpm lint          # 运行 ESLint
+pnpm format        # 使用 Prettier 格式化代码
+pnpm format:check  # 检查代码格式
+pnpm knip          # 检测未使用的代码
+pnpm test          # 运行测试
+pnpm test:ui       # 运行测试 (带 UI 界面)
+pnpm test:coverage # 运行测试并生成覆盖率报告
 ```
 
 ## 技术栈
@@ -23,6 +26,7 @@ pnpm knip         # 检测未使用的代码
 - **Shadcn UI** (new-york 样式) + **TailwindCSS 4** + **Radix UI**
 - **Zod** - 表单验证
 - **Axios** - HTTP 请求
+- **Vitest** + **Testing Library** - 单元测试和组件测试
 - **Clerk** - 认证 (可选集成)
 
 ## 项目架构

@@ -4,7 +4,7 @@ import { AxiosError } from 'axios'
 import {
   QueryCache,
   QueryClient,
-  QueryClientProvider,
+  QueryClientProvider
 } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
@@ -34,7 +34,7 @@ const queryClient = new QueryClient({
         )
       },
       refetchOnWindowFocus: import.meta.env.PROD,
-      staleTime: 10 * 1000, // 10s
+      staleTime: 10 * 1000 // 10s
     },
     mutations: {
       onError: (error) => {
@@ -45,8 +45,8 @@ const queryClient = new QueryClient({
             toast.error('Content not modified!')
           }
         }
-      },
-    },
+      }
+    }
   },
   queryCache: new QueryCache({
     onError: (error) => {
@@ -68,8 +68,8 @@ const queryClient = new QueryClient({
           // router.navigate("/forbidden", { replace: true });
         }
       }
-    },
-  }),
+    }
+  })
 })
 
 // Create a new router instance
@@ -77,7 +77,7 @@ const router = createRouter({
   routeTree,
   context: { queryClient },
   defaultPreload: 'intent',
-  defaultPreloadStaleTime: 0,
+  defaultPreloadStaleTime: 0
 })
 
 // Register the router instance for type safety

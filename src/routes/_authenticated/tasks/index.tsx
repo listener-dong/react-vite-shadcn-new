@@ -14,10 +14,10 @@ const taskSearchSchema = z.object({
     .array(z.enum(priorities.map((priority) => priority.value)))
     .optional()
     .catch([]),
-  filter: z.string().optional().catch(''),
+  filter: z.string().optional().catch('')
 })
 
 export const Route = createFileRoute('/_authenticated/tasks/')({
   validateSearch: taskSearchSchema,
-  component: Tasks,
+  component: Tasks
 })

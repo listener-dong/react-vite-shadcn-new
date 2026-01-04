@@ -8,12 +8,12 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
+  DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import {
   Tooltip,
   TooltipContent,
-  TooltipTrigger,
+  TooltipTrigger
 } from '@/components/ui/tooltip'
 import { DataTableBulkActions as BulkActionsToolbar } from '@/components/data-table'
 import { priorities, statuses } from '../data/data'
@@ -25,7 +25,7 @@ type DataTableBulkActionsProps<TData> = {
 }
 
 export function DataTableBulkActions<TData>({
-  table,
+  table
 }: DataTableBulkActionsProps<TData>) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const selectedRows = table.getFilteredSelectedRowModel().rows
@@ -38,7 +38,7 @@ export function DataTableBulkActions<TData>({
         table.resetRowSelection()
         return `Status updated to "${status}" for ${selectedTasks.length} task${selectedTasks.length > 1 ? 's' : ''}.`
       },
-      error: 'Error',
+      error: 'Error'
     })
     table.resetRowSelection()
   }
@@ -51,7 +51,7 @@ export function DataTableBulkActions<TData>({
         table.resetRowSelection()
         return `Priority updated to "${priority}" for ${selectedTasks.length} task${selectedTasks.length > 1 ? 's' : ''}.`
       },
-      error: 'Error',
+      error: 'Error'
     })
     table.resetRowSelection()
   }
@@ -64,7 +64,7 @@ export function DataTableBulkActions<TData>({
         table.resetRowSelection()
         return `Exported ${selectedTasks.length} task${selectedTasks.length > 1 ? 's' : ''} to CSV.`
       },
-      error: 'Error',
+      error: 'Error'
     })
     table.resetRowSelection()
   }

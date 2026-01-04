@@ -8,7 +8,7 @@ type GeneralErrorProps = React.HTMLAttributes<HTMLDivElement> & {
 
 export function GeneralError({
   className,
-  minimal = false,
+  minimal = false
 }: GeneralErrorProps) {
   const navigate = useNavigate()
   const { history } = useRouter()

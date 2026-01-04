@@ -19,7 +19,7 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
     navigate({
       to: '/sign-in',
       search: { redirect: currentPath },
-      replace: true,
+      replace: true
     })
   }
 

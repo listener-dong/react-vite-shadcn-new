@@ -12,7 +12,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import {
@@ -20,7 +20,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
+  SelectValue
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 
@@ -31,18 +31,16 @@ const profileFormSchema = z.object({
     .max(30, 'Username must not be longer than 30 characters.'),
   email: z.email({
     error: (iss) =>
-      iss.input === undefined
-        ? 'Please select an email to display.'
-        : undefined,
+      iss.input === undefined ? 'Please select an email to display.' : undefined
   }),
   bio: z.string().max(160).min(4),
   urls: z
     .array(
       z.object({
-        value: z.url('Please enter a valid URL.'),
+        value: z.url('Please enter a valid URL.')
       })
     )
-    .optional(),
+    .optional()
 })
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>
@@ -52,20 +50,20 @@ const defaultValues: Partial<ProfileFormValues> = {
   bio: 'I own a computer.',
   urls: [
     { value: 'https://shadcn.com' },
-    { value: 'http://twitter.com/shadcn' },
-  ],
+    { value: 'http://twitter.com/shadcn' }
+  ]
 }
 
 export function ProfileForm() {
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues,
-    mode: 'onChange',
+    mode: 'onChange'
   })
 
   const { fields, append } = useFieldArray({
     name: 'urls',
-    control: form.control,
+    control: form.control
   })
 
   return (

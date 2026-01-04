@@ -11,7 +11,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
+  DialogTitle
 } from '@/components/ui/dialog'
 import {
   Form,
@@ -19,7 +19,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
@@ -34,12 +34,12 @@ const formSchema = z
     username: z.string().min(1, 'Username is required.'),
     phoneNumber: z.string().min(1, 'Phone number is required.'),
     email: z.email({
-      error: (iss) => (iss.input === '' ? 'Email is required.' : undefined),
+      error: (iss) => (iss.input === '' ? 'Email is required.' : undefined)
     }),
     password: z.string().transform((pwd) => pwd.trim()),
     role: z.string().min(1, 'Role is required.'),
     confirmPassword: z.string().transform((pwd) => pwd.trim()),
-    isEdit: z.boolean(),
+    isEdit: z.boolean()
   })
   .refine(
     (data) => {
@@ -48,7 +48,7 @@ const formSchema = z
     },
     {
       message: 'Password is required.',
-      path: ['password'],
+      path: ['password']
     }
   )
   .refine(
@@ -58,7 +58,7 @@ const formSchema = z
     },
     {
       message: 'Password must be at least 8 characters long.',
-      path: ['password'],
+      path: ['password']
     }
   )
   .refine(
@@ -68,7 +68,7 @@ const formSchema = z
     },
     {
       message: 'Password must contain at least one lowercase letter.',
-      path: ['password'],
+      path: ['password']
     }
   )
   .refine(
@@ -78,7 +78,7 @@ const formSchema = z
     },
     {
       message: 'Password must contain at least one number.',
-      path: ['password'],
+      path: ['password']
     }
   )
   .refine(
@@ -88,7 +88,7 @@ const formSchema = z
     },
     {
       message: "Passwords don't match.",
-      path: ['confirmPassword'],
+      path: ['confirmPassword']
     }
   )
 type UserForm = z.infer<typeof formSchema>
@@ -102,7 +102,7 @@ type UserActionDialogProps = {
 export function UsersActionDialog({
   currentRow,
   open,
-  onOpenChange,
+  onOpenChange
 }: UserActionDialogProps) {
   const isEdit = !!currentRow
   const form = useForm<UserForm>({
@@ -112,7 +112,7 @@ export function UsersActionDialog({
           ...currentRow,
           password: '',
           confirmPassword: '',
-          isEdit,
+          isEdit
         }
       : {
           firstName: '',
@@ -123,8 +123,8 @@ export function UsersActionDialog({
           phoneNumber: '',
           password: '',
           confirmPassword: '',
-          isEdit,
-        },
+          isEdit
+        }
   })
 
   const onSubmit = (values: UserForm) => {
@@ -266,7 +266,7 @@ export function UsersActionDialog({
                       className='col-span-4'
                       items={roles.map(({ label, value }) => ({
                         label,
-                        value,
+                        value
                       }))}
                     />
                     <FormMessage className='col-span-4 col-start-3' />

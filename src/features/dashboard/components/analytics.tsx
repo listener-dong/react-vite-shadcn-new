@@ -3,7 +3,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
+  CardTitle
 } from '@/components/ui/card'
 import { AnalyticsChart } from './analytics-chart'
 
@@ -122,7 +122,7 @@ export function Analytics() {
                 { name: 'Direct', value: 512 },
                 { name: 'Product Hunt', value: 238 },
                 { name: 'Twitter', value: 174 },
-                { name: 'Blog', value: 104 },
+                { name: 'Blog', value: 104 }
               ]}
               barClass='bg-primary'
               valueFormatter={(n) => `${n}`}
@@ -139,7 +139,7 @@ export function Analytics() {
               items={[
                 { name: 'Desktop', value: 74 },
                 { name: 'Mobile', value: 22 },
-                { name: 'Tablet', value: 4 },
+                { name: 'Tablet', value: 4 }
               ]}
               barClass='bg-muted-foreground'
               valueFormatter={(n) => `${n}%`}
@@ -154,7 +154,7 @@ export function Analytics() {
 function SimpleBarList({
   items,
   valueFormatter,
-  barClass,
+  barClass
 }: {
   items: { name: string; value: number }[]
   valueFormatter: (n: number) => string

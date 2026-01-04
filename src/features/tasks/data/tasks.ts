@@ -9,7 +9,7 @@ export const tasks = Array.from({ length: 100 }, () => {
     'in progress',
     'done',
     'canceled',
-    'backlog',
+    'backlog'
   ] as const
   const labels = ['bug', 'feature', 'documentation'] as const
   const priorities = ['low', 'medium', 'high'] as const
@@ -24,6 +24,6 @@ export const tasks = Array.from({ length: 100 }, () => {
     updatedAt: faker.date.recent(),
     assignee: faker.person.fullName(),
     description: faker.lorem.paragraph({ min: 1, max: 3 }),
-    dueDate: faker.date.future(),
+    dueDate: faker.date.future()
   }
 })

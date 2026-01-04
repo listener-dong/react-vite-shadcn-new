@@ -12,20 +12,20 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-  InputOTPSeparator,
+  InputOTPSeparator
 } from '@/components/ui/input-otp'
 
 const formSchema = z.object({
   otp: z
     .string()
     .min(6, 'Please enter the 6-digit code.')
-    .max(6, 'Please enter the 6-digit code.'),
+    .max(6, 'Please enter the 6-digit code.')
 })
 
 type OtpFormProps = React.HTMLAttributes<HTMLFormElement>
@@ -36,7 +36,7 @@ export function OtpForm({ className, ...props }: OtpFormProps) {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { otp: '' },
+    defaultValues: { otp: '' }
   })
 
   // eslint-disable-next-line react-hooks/incompatible-library

@@ -9,7 +9,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -20,7 +20,7 @@ import {
   SheetDescription,
   SheetFooter,
   SheetHeader,
-  SheetTitle,
+  SheetTitle
 } from '@/components/ui/sheet'
 import { SelectDropdown } from '@/components/select-dropdown'
 import { type Task } from '../data/schema'
@@ -35,14 +35,14 @@ const formSchema = z.object({
   title: z.string().min(1, 'Title is required.'),
   status: z.string().min(1, 'Please select a status.'),
   label: z.string().min(1, 'Please select a label.'),
-  priority: z.string().min(1, 'Please choose a priority.'),
+  priority: z.string().min(1, 'Please choose a priority.')
 })
 type TaskForm = z.infer<typeof formSchema>
 
 export function TasksMutateDrawer({
   open,
   onOpenChange,
-  currentRow,
+  currentRow
 }: TaskMutateDrawerProps) {
   const isUpdate = !!currentRow
 
@@ -52,8 +52,8 @@ export function TasksMutateDrawer({
       title: '',
       status: '',
       label: '',
-      priority: '',
-    },
+      priority: ''
+    }
   })
 
   const onSubmit = (data: TaskForm) => {
@@ -115,7 +115,7 @@ export function TasksMutateDrawer({
                       { label: 'Backlog', value: 'backlog' },
                       { label: 'Todo', value: 'todo' },
                       { label: 'Canceled', value: 'canceled' },
-                      { label: 'Done', value: 'done' },
+                      { label: 'Done', value: 'done' }
                     ]}
                   />
                   <FormMessage />

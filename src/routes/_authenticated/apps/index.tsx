@@ -8,10 +8,10 @@ const appsSearchSchema = z.object({
     .optional()
     .catch(undefined),
   filter: z.string().optional().catch(''),
-  sort: z.enum(['asc', 'desc']).optional().catch(undefined),
+  sort: z.enum(['asc', 'desc']).optional().catch(undefined)
 })
 
 export const Route = createFileRoute('/_authenticated/apps/')({
   validateSearch: appsSearchSchema,
-  component: Apps,
+  component: Apps
 })

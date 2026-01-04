@@ -11,7 +11,7 @@ type SearchProps = {
 
 export function Search({
   className = '',
-  placeholder = 'Search',
+  placeholder = 'Search'
 }: SearchProps) {
   const { setOpen } = useSearch()
   return (

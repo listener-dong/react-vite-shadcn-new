@@ -29,7 +29,7 @@ export const tasksColumns: ColumnDef<Task>[] = [
       />
     ),
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: false
   },
   {
     accessorKey: 'id',
@@ -38,7 +38,7 @@ export const tasksColumns: ColumnDef<Task>[] = [
     ),
     cell: ({ row }) => <div className='w-[80px]'>{row.getValue('id')}</div>,
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: false
   },
   {
     accessorKey: 'title',
@@ -47,7 +47,7 @@ export const tasksColumns: ColumnDef<Task>[] = [
     ),
     meta: {
       className: 'ps-1 max-w-0 w-2/3',
-      tdClassName: 'ps-4',
+      tdClassName: 'ps-4'
     },
     cell: ({ row }) => {
       const label = labels.find((label) => label.value === row.original.label)
@@ -58,7 +58,7 @@ export const tasksColumns: ColumnDef<Task>[] = [
           <span className='truncate font-medium'>{row.getValue('title')}</span>
         </div>
       )
-    },
+    }
   },
   {
     accessorKey: 'status',
@@ -86,7 +86,7 @@ export const tasksColumns: ColumnDef<Task>[] = [
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id))
-    },
+    }
   },
   {
     accessorKey: 'priority',
@@ -114,10 +114,10 @@ export const tasksColumns: ColumnDef<Task>[] = [
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id))
-    },
+    }
   },
   {
     id: 'actions',
-    cell: ({ row }) => <DataTableRowActions row={row} />,
-  },
+    cell: ({ row }) => <DataTableRowActions row={row} />
+  }
 ]

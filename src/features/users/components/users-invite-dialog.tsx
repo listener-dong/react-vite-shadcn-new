@@ -11,7 +11,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
+  DialogTitle
 } from '@/components/ui/dialog'
 import {
   Form,
@@ -19,7 +19,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -29,10 +29,10 @@ import { roles } from '../data/data'
 const formSchema = z.object({
   email: z.email({
     error: (iss) =>
-      iss.input === '' ? 'Please enter an email to invite.' : undefined,
+      iss.input === '' ? 'Please enter an email to invite.' : undefined
   }),
   role: z.string().min(1, 'Role is required.'),
-  desc: z.string().optional(),
+  desc: z.string().optional()
 })
 
 type UserInviteForm = z.infer<typeof formSchema>
@@ -44,11 +44,11 @@ type UserInviteDialogProps = {
 
 export function UsersInviteDialog({
   open,
-  onOpenChange,
+  onOpenChange
 }: UserInviteDialogProps) {
   const form = useForm<UserInviteForm>({
     resolver: zodResolver(formSchema),
-    defaultValues: { email: '', role: '', desc: '' },
+    defaultValues: { email: '', role: '', desc: '' }
   })
 
   const onSubmit = (values: UserInviteForm) => {
@@ -110,7 +110,7 @@ export function UsersInviteDialog({
                     placeholder='Select a role'
                     items={roles.map(({ label, value }) => ({
                       label,
-                      value,
+                      value
                     }))}
                   />
                   <FormMessage />

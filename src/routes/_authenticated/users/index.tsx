@@ -13,7 +13,7 @@ const usersSearchSchema = z.object({
         z.literal('active'),
         z.literal('inactive'),
         z.literal('invited'),
-        z.literal('suspended'),
+        z.literal('suspended')
       ])
     )
     .optional()
@@ -23,10 +23,10 @@ const usersSearchSchema = z.object({
     .optional()
     .catch([]),
   // Per-column text filter (example for username)
-  username: z.string().optional().catch(''),
+  username: z.string().optional().catch('')
 })
 
 export const Route = createFileRoute('/_authenticated/users/')({
   validateSearch: usersSearchSchema,
-  component: Users,
+  component: Users
 })

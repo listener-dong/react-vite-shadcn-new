@@ -9,7 +9,7 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
-  useReactTable,
+  useReactTable
 } from '@tanstack/react-table'
 import { cn } from '@/lib/utils'
 import { type NavigateFn, useTableUrlState } from '@/hooks/use-table-url-state'
@@ -19,7 +19,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
+  TableRow
 } from '@/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
 import { roles } from '../data/data'
@@ -49,7 +49,7 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
     onColumnFiltersChange,
     pagination,
     onPaginationChange,
-    ensurePageInRange,
+    ensurePageInRange
   } = useTableUrlState({
     search,
     navigate,
@@ -59,8 +59,8 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
       // username per-column text filter
       { columnId: 'username', searchKey: 'username', type: 'string' },
       { columnId: 'status', searchKey: 'status', type: 'array' },
-      { columnId: 'role', searchKey: 'role', type: 'array' },
-    ],
+      { columnId: 'role', searchKey: 'role', type: 'array' }
+    ]
   })
 
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -72,7 +72,7 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
       pagination,
       rowSelection,
       columnFilters,
-      columnVisibility,
+      columnVisibility
     },
     enableRowSelection: true,
     onPaginationChange,
@@ -85,7 +85,7 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
     getFilteredRowModel: getFilteredRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
+    getFacetedUniqueValues: getFacetedUniqueValues()
   })
 
   useEffect(() => {
@@ -111,14 +111,14 @@ export function UsersTable({ data, search, navigate }: DataTableProps) {
               { label: 'Active', value: 'active' },
               { label: 'Inactive', value: 'inactive' },
               { label: 'Invited', value: 'invited' },
-              { label: 'Suspended', value: 'suspended' },
-            ],
+              { label: 'Suspended', value: 'suspended' }
+            ]
           },
           {
             columnId: 'role',
             title: 'Role',
-            options: roles.map((role) => ({ ...role })),
-          },
+            options: roles.map((role) => ({ ...role }))
+          }
         ]}
       />
       <div className='overflow-hidden rounded-md border'>

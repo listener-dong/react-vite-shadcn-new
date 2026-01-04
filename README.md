@@ -16,6 +16,7 @@
 | HTTP     | Axios                                         |
 | 图表     | Recharts                                      |
 | 图标     | Lucide React                                  |
+| 测试     | Vitest, Testing Library                       |
 
 ## 环境要求
 
@@ -43,15 +44,18 @@ pnpm preview
 
 ## 可用脚本
 
-| 命令                | 说明                     |
-| ------------------- | ------------------------ |
-| `pnpm dev`          | 启动开发服务器           |
-| `pnpm build`        | 构建生产版本             |
-| `pnpm preview`      | 预览生产构建             |
-| `pnpm lint`         | 运行 ESLint 检查         |
-| `pnpm format`       | 使用 Prettier 格式化代码 |
-| `pnpm format:check` | 检查代码格式             |
-| `pnpm knip`         | 检测未使用的代码和依赖   |
+| 命令                 | 说明                     |
+| -------------------- | ------------------------ |
+| `pnpm dev`           | 启动开发服务器           |
+| `pnpm build`         | 构建生产版本             |
+| `pnpm preview`       | 预览生产构建             |
+| `pnpm lint`          | 运行 ESLint 检查         |
+| `pnpm format`        | 使用 Prettier 格式化代码 |
+| `pnpm format:check`  | 检查代码格式             |
+| `pnpm knip`          | 检测未使用的代码和依赖   |
+| `pnpm test`          | 运行测试                 |
+| `pnpm test:ui`       | 运行测试 (带 UI 界面)    |
+| `pnpm test:coverage` | 运行测试并生成覆盖率报告 |
 
 ## 项目结构
 
@@ -137,7 +141,3 @@ revert: 回滚提交
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 ```
-
-## License
-
-MIT

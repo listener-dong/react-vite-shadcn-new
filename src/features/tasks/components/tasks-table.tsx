@@ -10,7 +10,7 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
-  useReactTable,
+  useReactTable
 } from '@tanstack/react-table'
 import { cn } from '@/lib/utils'
 import { useTableUrlState } from '@/hooks/use-table-url-state'
@@ -20,7 +20,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
+  TableRow
 } from '@/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
 import { priorities, statuses } from '../data/data'
@@ -53,7 +53,7 @@ export function TasksTable({ data }: DataTableProps) {
     onColumnFiltersChange,
     pagination,
     onPaginationChange,
-    ensurePageInRange,
+    ensurePageInRange
   } = useTableUrlState({
     search: route.useSearch(),
     navigate: route.useNavigate(),
@@ -61,8 +61,8 @@ export function TasksTable({ data }: DataTableProps) {
     globalFilter: { enabled: true, key: 'filter' },
     columnFilters: [
       { columnId: 'status', searchKey: 'status', type: 'array' },
-      { columnId: 'priority', searchKey: 'priority', type: 'array' },
-    ],
+      { columnId: 'priority', searchKey: 'priority', type: 'array' }
+    ]
   })
 
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -75,7 +75,7 @@ export function TasksTable({ data }: DataTableProps) {
       rowSelection,
       columnFilters,
       globalFilter,
-      pagination,
+      pagination
     },
     enableRowSelection: true,
     onRowSelectionChange: setRowSelection,
@@ -96,7 +96,7 @@ export function TasksTable({ data }: DataTableProps) {
     getFacetedUniqueValues: getFacetedUniqueValues(),
     onPaginationChange,
     onGlobalFilterChange,
-    onColumnFiltersChange,
+    onColumnFiltersChange
   })
 
   const pageCount = table.getPageCount()
@@ -118,13 +118,13 @@ export function TasksTable({ data }: DataTableProps) {
           {
             columnId: 'status',
             title: 'Status',
-            options: statuses,
+            options: statuses
           },
           {
             columnId: 'priority',
             title: 'Priority',
-            options: priorities,
-          },
+            options: priorities
+          }
         ]}
       />
       <div className='overflow-hidden rounded-md border'>

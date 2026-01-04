@@ -23,7 +23,7 @@ export const usersColumns: ColumnDef<User>[] = [
       />
     ),
     meta: {
-      className: cn('max-md:sticky start-0 z-10 rounded-tl-[inherit]'),
+      className: cn('max-md:sticky start-0 z-10 rounded-tl-[inherit]')
     },
     cell: ({ row }) => (
       <Checkbox
@@ -34,7 +34,7 @@ export const usersColumns: ColumnDef<User>[] = [
       />
     ),
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: false
   },
   {
     accessorKey: 'username',
@@ -48,9 +48,9 @@ export const usersColumns: ColumnDef<User>[] = [
       className: cn(
         'drop-shadow-[0_1px_2px_rgb(0_0_0_/_0.1)] dark:drop-shadow-[0_1px_2px_rgb(255_255_255_/_0.1)]',
         'ps-0.5 max-md:sticky start-6 @4xl/content:table-cell @4xl/content:drop-shadow-none'
-      ),
+      )
     },
-    enableHiding: false,
+    enableHiding: false
   },
   {
     id: 'fullName',
@@ -62,7 +62,7 @@ export const usersColumns: ColumnDef<User>[] = [
       const fullName = `${firstName} ${lastName}`
       return <LongText className='max-w-36'>{fullName}</LongText>
     },
-    meta: { className: 'w-36' },
+    meta: { className: 'w-36' }
   },
   {
     accessorKey: 'email',
@@ -71,7 +71,7 @@ export const usersColumns: ColumnDef<User>[] = [
     ),
     cell: ({ row }) => (
       <div className='w-fit ps-2 text-nowrap'>{row.getValue('email')}</div>
-    ),
+    )
   },
   {
     accessorKey: 'phoneNumber',
@@ -79,7 +79,7 @@ export const usersColumns: ColumnDef<User>[] = [
       <DataTableColumnHeader column={column} title='Phone Number' />
     ),
     cell: ({ row }) => <div>{row.getValue('phoneNumber')}</div>,
-    enableSorting: false,
+    enableSorting: false
   },
   {
     accessorKey: 'status',
@@ -101,7 +101,7 @@ export const usersColumns: ColumnDef<User>[] = [
       return value.includes(row.getValue(id))
     },
     enableHiding: false,
-    enableSorting: false,
+    enableSorting: false
   },
   {
     accessorKey: 'role',
@@ -129,10 +129,10 @@ export const usersColumns: ColumnDef<User>[] = [
       return value.includes(row.getValue(id))
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: false
   },
   {
     id: 'actions',
-    cell: DataTableRowActions,
-  },
+    cell: DataTableRowActions
+  }
 ]

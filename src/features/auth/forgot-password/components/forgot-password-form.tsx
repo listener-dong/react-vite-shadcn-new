@@ -13,14 +13,14 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
 const formSchema = z.object({
   email: z.email({
-    error: (iss) => (iss.input === '' ? 'Please enter your email' : undefined),
-  }),
+    error: (iss) => (iss.input === '' ? 'Please enter your email' : undefined)
+  })
 })
 
 export function ForgotPasswordForm({
@@ -32,7 +32,7 @@ export function ForgotPasswordForm({
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { email: '' },
+    defaultValues: { email: '' }
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
@@ -48,7 +48,7 @@ export function ForgotPasswordForm({
         navigate({ to: '/otp' })
         return `Email sent to ${data.email}`
       },
-      error: 'Error',
+      error: 'Error'
     })
   }
 

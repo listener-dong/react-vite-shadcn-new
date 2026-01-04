@@ -14,7 +14,7 @@ export default defineConfig(
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
-      ...pluginQuery.configs['flat/recommended'],
+      ...pluginQuery.configs['flat/recommended']
     ],
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
@@ -22,20 +22,20 @@ export default defineConfig(
       globals: globals.browser,
       parserOptions: {
         ecmaFeatures: {
-          jsx: true,
-        },
-      },
+          jsx: true
+        }
+      }
     },
     plugins: {
       react: pluginReact,
       'react-hooks': pluginReactHooks,
       'react-refresh': pluginReactRefresh,
-      'jsx-a11y': pluginJsxA11y,
+      'jsx-a11y': pluginJsxA11y
     },
     settings: {
       react: {
-        version: 'detect',
-      },
+        version: 'detect'
+      }
     },
     rules: {
       // React 规则
@@ -48,7 +48,7 @@ export default defineConfig(
       'react/jsx-no-target-blank': 'error',
       'react/jsx-curly-brace-presence': [
         'error',
-        { props: 'never', children: 'never' },
+        { props: 'never', children: 'never' }
       ],
       'react/self-closing-comp': 'error',
       'react/jsx-boolean-value': ['error', 'never'],
@@ -60,7 +60,7 @@ export default defineConfig(
       // React Refresh
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true },
+        { allowConstantExport: true }
       ],
 
       // 可访问性规则 (a11y)
@@ -79,16 +79,16 @@ export default defineConfig(
           caughtErrorsIgnorePattern: '^_',
           destructuredArrayIgnorePattern: '^_',
           varsIgnorePattern: '^_',
-          ignoreRestSiblings: true,
-        },
+          ignoreRestSiblings: true
+        }
       ],
       '@typescript-eslint/consistent-type-imports': [
         'error',
         {
           prefer: 'type-imports',
           fixStyle: 'inline-type-imports',
-          disallowTypeAnnotations: false,
-        },
+          disallowTypeAnnotations: false
+        }
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-non-null-assertion': 'warn',
@@ -99,19 +99,19 @@ export default defineConfig(
       'no-debugger': 'error',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'prefer-const': 'error',
-      'no-var': 'error',
-    },
+      'no-var': 'error'
+    }
   },
   // 测试文件特殊规则
   {
     files: [
       '**/*.test.{ts,tsx}',
       '**/*.spec.{ts,tsx}',
-      '**/test/**/*.{ts,tsx}',
+      '**/test/**/*.{ts,tsx}'
     ],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-non-null-assertion': 'off',
-    },
+      '@typescript-eslint/no-non-null-assertion': 'off'
+    }
   }
 )

@@ -21,7 +21,7 @@ const CONFIRM_WORD = 'DELETE'
 export function TasksMultiDeleteDialog<TData>({
   open,
   onOpenChange,
-  table,
+  table
 }: TaskMultiDeleteDialogProps<TData>) {
   const [value, setValue] = useState('')
 
@@ -44,7 +44,7 @@ export function TasksMultiDeleteDialog<TData>({
           selectedRows.length > 1 ? 'tasks' : 'task'
         }`
       },
-      error: 'Error',
+      error: 'Error'
     })
   }
 

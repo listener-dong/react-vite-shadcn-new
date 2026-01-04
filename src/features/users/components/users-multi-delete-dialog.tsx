@@ -21,7 +21,7 @@ const CONFIRM_WORD = 'DELETE'
 export function UsersMultiDeleteDialog<TData>({
   open,
   onOpenChange,
-  table,
+  table
 }: UserMultiDeleteDialogProps<TData>) {
   const [value, setValue] = useState('')
 
@@ -44,7 +44,7 @@ export function UsersMultiDeleteDialog<TData>({
           selectedRows.length > 1 ? 'users' : 'user'
         }`
       },
-      error: 'Error',
+      error: 'Error'
     })
   }
 

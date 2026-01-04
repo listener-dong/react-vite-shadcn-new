@@ -13,7 +13,7 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
+  DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { labels } from '../data/data'
 import { taskSchema } from '../data/schema'
@@ -24,7 +24,7 @@ type DataTableRowActionsProps<TData> = {
 }
 
 export function DataTableRowActions<TData>({
-  row,
+  row
 }: DataTableRowActionsProps<TData>) {
   const task = taskSchema.parse(row.original)
 

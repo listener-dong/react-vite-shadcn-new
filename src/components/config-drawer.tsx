@@ -23,7 +23,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
+  SheetTrigger
 } from '@/components/ui/sheet'
 import { useSidebar } from './ui/sidebar'
 
@@ -84,7 +84,7 @@ function SectionTitle({
   title,
   showReset = false,
   onReset,
-  className,
+  className
 }: {
   title: string
   showReset?: boolean
@@ -115,7 +115,7 @@ function SectionTitle({
 
 function RadioGroupItem({
   item,
-  isTheme = false,
+  isTheme = false
 }: {
   item: {
     value: string
@@ -188,18 +188,18 @@ function ThemeConfig() {
           {
             value: 'system',
             label: 'System',
-            icon: IconThemeSystem,
+            icon: IconThemeSystem
           },
           {
             value: 'light',
             label: 'Light',
-            icon: IconThemeLight,
+            icon: IconThemeLight
           },
           {
             value: 'dark',
             label: 'Dark',
-            icon: IconThemeDark,
-          },
+            icon: IconThemeDark
+          }
         ].map((item) => (
           <RadioGroupItem key={item.value} item={item} isTheme />
         ))}
@@ -231,18 +231,18 @@ function SidebarConfig() {
           {
             value: 'inset',
             label: 'Inset',
-            icon: IconSidebarInset,
+            icon: IconSidebarInset
           },
           {
             value: 'floating',
             label: 'Floating',
-            icon: IconSidebarFloating,
+            icon: IconSidebarFloating
           },
           {
             value: 'sidebar',
             label: 'Sidebar',
-            icon: IconSidebarSidebar,
-          },
+            icon: IconSidebarSidebar
+          }
         ].map((item) => (
           <RadioGroupItem key={item.value} item={item} />
         ))}
@@ -288,18 +288,18 @@ function LayoutConfig() {
           {
             value: 'default',
             label: 'Default',
-            icon: IconLayoutDefault,
+            icon: IconLayoutDefault
           },
           {
             value: 'icon',
             label: 'Compact',
-            icon: IconLayoutCompact,
+            icon: IconLayoutCompact
           },
           {
             value: 'offcanvas',
             label: 'Full layout',
-            icon: IconLayoutFull,
-          },
+            icon: IconLayoutFull
+          }
         ].map((item) => (
           <RadioGroupItem key={item.value} item={item} />
         ))}
@@ -333,15 +333,15 @@ function DirConfig() {
             label: 'Left to Right',
             icon: (props: SVGProps<SVGSVGElement>) => (
               <IconDir dir='ltr' {...props} />
-            ),
+            )
           },
           {
             value: 'rtl',
             label: 'Right to Left',
             icon: (props: SVGProps<SVGSVGElement>) => (
               <IconDir dir='rtl' {...props} />
-            ),
-          },
+            )
+          }
         ].map((item) => (
           <RadioGroupItem key={item.value} item={item} />
         ))}

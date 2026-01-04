@@ -15,13 +15,13 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 const appearanceFormSchema = z.object({
   theme: z.enum(['light', 'dark']),
-  font: z.enum(fonts),
+  font: z.enum(fonts)
 })
 
 type AppearanceFormValues = z.infer<typeof appearanceFormSchema>
@@ -33,12 +33,12 @@ export function AppearanceForm() {
   // This can come from your database or API.
   const defaultValues: Partial<AppearanceFormValues> = {
     theme: theme as 'light' | 'dark',
-    font,
+    font
   }
 
   const form = useForm<AppearanceFormValues>({
     resolver: zodResolver(appearanceFormSchema),
-    defaultValues,
+    defaultValues
   })
 
   function onSubmit(data: AppearanceFormValues) {

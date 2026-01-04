@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import {
   Tooltip,
   TooltipContent,
-  TooltipTrigger,
+  TooltipTrigger
 } from '@/components/ui/tooltip'
 import { DataTableBulkActions as BulkActionsToolbar } from '@/components/data-table'
 import { type User } from '../data/schema'
@@ -18,7 +18,7 @@ type DataTableBulkActionsProps<TData> = {
 }
 
 export function DataTableBulkActions<TData>({
-  table,
+  table
 }: DataTableBulkActionsProps<TData>) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const selectedRows = table.getFilteredSelectedRowModel().rows
@@ -31,7 +31,7 @@ export function DataTableBulkActions<TData>({
         table.resetRowSelection()
         return `${status === 'active' ? 'Activated' : 'Deactivated'} ${selectedUsers.length} user${selectedUsers.length > 1 ? 's' : ''}`
       },
-      error: `Error ${status === 'active' ? 'activating' : 'deactivating'} users`,
+      error: `Error ${status === 'active' ? 'activating' : 'deactivating'} users`
     })
     table.resetRowSelection()
   }
@@ -44,7 +44,7 @@ export function DataTableBulkActions<TData>({
         table.resetRowSelection()
         return `Invited ${selectedUsers.length} user${selectedUsers.length > 1 ? 's' : ''}`
       },
-      error: 'Error inviting users',
+      error: 'Error inviting users'
     })
     table.resetRowSelection()
   }

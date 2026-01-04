@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import type {
   ColumnFiltersState,
   OnChangeFn,
-  PaginationState,
+  PaginationState
 } from '@tanstack/react-table'
 
 type SearchRecord = Record<string, unknown>
@@ -73,7 +73,7 @@ export function useTableUrlState(
     navigate,
     pagination: paginationCfg,
     globalFilter: globalFilterCfg,
-    columnFilters: columnFiltersCfg = [],
+    columnFilters: columnFiltersCfg = []
   } = params
 
   const pageKey = paginationCfg?.pageKey ?? ('page' as string)
@@ -128,8 +128,8 @@ export function useTableUrlState(
         ...(prev as SearchRecord),
         [pageKey]: nextPage <= defaultPage ? undefined : nextPage,
         [pageSizeKey]:
-          nextPageSize === defaultPageSize ? undefined : nextPageSize,
-      }),
+          nextPageSize === defaultPageSize ? undefined : nextPageSize
+      })
     })
   }
 
@@ -152,8 +152,8 @@ export function useTableUrlState(
             search: (prev) => ({
               ...(prev as SearchRecord),
               [pageKey]: undefined,
-              [globalFilterKey]: value ? value : undefined,
-            }),
+              [globalFilterKey]: value ? value : undefined
+            })
           })
         }
       : undefined
@@ -185,8 +185,8 @@ export function useTableUrlState(
       search: (prev) => ({
         ...(prev as SearchRecord),
         [pageKey]: undefined,
-        ...patch,
-      }),
+        ...patch
+      })
     })
   }
 
@@ -201,8 +201,8 @@ export function useTableUrlState(
         replace: true,
         search: (prev) => ({
           ...(prev as SearchRecord),
-          [pageKey]: opts.resetTo === 'last' ? pageCount : undefined,
-        }),
+          [pageKey]: opts.resetTo === 'last' ? pageCount : undefined
+        })
       })
     }
   }
@@ -214,6 +214,6 @@ export function useTableUrlState(
     onColumnFiltersChange,
     pagination,
     onPaginationChange,
-    ensurePageInRange,
+    ensurePageInRange
   }
 }

@@ -18,7 +18,7 @@ type UserDeleteDialogProps = {
 export function UsersDeleteDialog({
   open,
   onOpenChange,
-  currentRow,
+  currentRow
 }: UserDeleteDialogProps) {
   const [value, setValue] = useState('')
 
