@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
-// We're keeping a simple non-relational schema here.
-// IRL, you will have a schema for your data models.
+// 这里保持简单的非关系型 schema
+// 实际项目中，你会有针对数据模型的 schema
 export const taskSchema = z.object({
   id: z.string(),
   title: z.string(),

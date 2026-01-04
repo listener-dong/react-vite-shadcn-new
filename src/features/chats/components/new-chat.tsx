@@ -43,7 +43,7 @@ export function NewChat({ users, onOpenChange, open }: NewChatProps) {
 
   const handleOpenChange = (newOpen: boolean) => {
     onOpenChange(newOpen)
-    // Reset selected users when dialog closes
+    // 对话框关闭时重置已选用户
     if (!newOpen) {
       setSelectedUsers([])
     }

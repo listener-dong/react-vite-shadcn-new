@@ -49,7 +49,7 @@ const displayFormSchema = z.object({
 
 type DisplayFormValues = z.infer<typeof displayFormSchema>
 
-// This can come from your database or API.
+// 这些数据可以来自你的数据库或 API
 const defaultValues: Partial<DisplayFormValues> = {
   items: ['recents', 'home']
 }

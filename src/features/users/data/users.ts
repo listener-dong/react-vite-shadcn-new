@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker'
 
-// Set a fixed seed for consistent data generation
+// 设置固定种子以生成一致的数据
 faker.seed(67890)
 
 export const users = Array.from({ length: 500 }, () => {

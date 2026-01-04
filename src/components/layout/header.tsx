@@ -16,10 +16,10 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
       setOffset(document.body.scrollTop || document.documentElement.scrollTop)
     }
 
-    // Add scroll listener to the body
+    // 为 body 添加滚动监听器
     document.addEventListener('scroll', onScroll, { passive: true })
 
-    // Clean up the event listener on unmount
+    // 组件卸载时清理事件监听器
     return () => document.removeEventListener('scroll', onScroll)
   }, [])
 

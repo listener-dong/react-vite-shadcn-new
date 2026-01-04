@@ -27,7 +27,7 @@ import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { NewChat } from './components/new-chat'
 import { type ChatUser, type Convo } from './data/chat-types'
-// Fake Data
+// 模拟数据
 import { conversations } from './data/convo.json'
 
 export function Chats() {
@@ -39,7 +39,7 @@ export function Chats() {
   const [createConversationDialogOpened, setCreateConversationDialog] =
     useState(false)
 
-  // Filtered data based on the search query
+  // 根据搜索条件过滤数据
   const filteredChatList = conversations.filter(({ fullName }) =>
     fullName.toLowerCase().includes(search.trim().toLowerCase())
   )
@@ -48,12 +48,12 @@ export function Chats() {
     (acc: Record<string, Convo[]>, obj) => {
       const key = format(obj.timestamp, 'd MMM, yyyy')
 
-      // Create an array for the category if it doesn't exist
+      // 如果该分类的数组不存在则创建
       if (!acc[key]) {
         acc[key] = []
       }
 
-      // Push the current object to the array
+      // 将当前对象添加到数组中
       acc[key].push(obj)
 
       return acc

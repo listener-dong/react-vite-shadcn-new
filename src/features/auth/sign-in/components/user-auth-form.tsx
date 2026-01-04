@@ -59,19 +59,19 @@ export function UserAuthForm({
       success: () => {
         setIsLoading(false)
 
-        // Mock successful authentication with expiry computed at success time
+        // 模拟认证成功，在成功时计算过期时间
         const mockUser = {
           accountNo: 'ACC001',
           email: data.email,
           role: ['user'],
-          exp: Date.now() + 24 * 60 * 60 * 1000 // 24 hours from now
+          exp: Date.now() + 24 * 60 * 60 * 1000 // 24 小时后过期
         }
 
-        // Set user and access token
+        // 设置用户和访问令牌
         auth.setUser(mockUser)
         auth.setAccessToken('mock-access-token')
 
-        // Redirect to the stored location or default to dashboard
+        // 重定向到存储的位置或默认到仪表盘
         const targetPath = redirectTo || '/'
         navigate({ to: targetPath, replace: true })
 

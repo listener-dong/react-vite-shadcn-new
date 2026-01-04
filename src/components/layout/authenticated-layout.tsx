@@ -21,15 +21,14 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
           <AppSidebar />
           <SidebarInset
             className={cn(
-              // Set content container, so we can use container queries
+              // 设置内容容器，以便使用容器查询
               '@container/content',
 
-              // If layout is fixed, set the height
-              // to 100svh to prevent overflow
+              // 如果布局固定，设置高度为 100svh 以防止溢出
               'has-data-[layout=fixed]:h-svh',
 
-              // If layout is fixed and sidebar is inset,
-              // set the height to 100svh - spacing (total margins) to prevent overflow
+              // 如果布局固定且侧边栏为 inset 模式，
+              // 设置高度为 100svh - spacing（总边距）以防止溢出
               'peer-data-[variant=inset]:has-data-[layout=fixed]:h-[calc(100svh-(var(--spacing)*4))]'
             )}
           >

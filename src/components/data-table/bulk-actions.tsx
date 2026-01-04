@@ -37,20 +37,22 @@ export function DataTableBulkActions<TData>({
   const toolbarRef = useRef<HTMLDivElement>(null)
   const [announcement, setAnnouncement] = useState('')
 
-  // Announce selection changes to screen readers
+  // 向屏幕阅读器播报选择变化
   useEffect(() => {
-    if (selectedCount > 0) {
-      const message = `${selectedCount} ${entityName}${selectedCount > 1 ? 's' : ''} selected. Bulk actions toolbar is available.`
-
-      // Use queueMicrotask to defer state update and avoid cascading renders
-      queueMicrotask(() => {
-        setAnnouncement(message)
-      })
-
-      // Clear announcement after a delay
-      const timer = setTimeout(() => setAnnouncement(''), 3000)
-      return () => clearTimeout(timer)
+    if (selectedCount === 0) {
+      return
     }
+
+    const message = `${selectedCount} ${entityName}${selectedCount > 1 ? 's' : ''} selected. Bulk actions toolbar is available.`
+
+    // 使用 queueMicrotask 延迟状态更新以避免级联渲染
+    queueMicrotask(() => {
+      setAnnouncement(message)
+    })
+
+    // 延迟后清除播报
+    const timer = setTimeout(() => setAnnouncement(''), 3000)
+    return () => clearTimeout(timer)
   }, [selectedCount, entityName])
 
   const handleClearSelection = () => {
@@ -88,12 +90,12 @@ export function DataTableBulkActions<TData>({
         buttons[buttons.length - 1]?.focus()
         break
       case 'Escape': {
-        // Check if the Escape key came from a dropdown trigger or content
-        // We can't check dropdown state because Radix UI closes it before our handler runs
+        // 检查 Escape 键是否来自下拉菜单触发器或内容
+        // 无法检查下拉菜单状态，因为 Radix UI 在我们的处理程序运行前就关闭了它
         const target = event.target as HTMLElement
         const activeElement = document.activeElement as HTMLElement
 
-        // Check if the event target or currently focused element is a dropdown trigger
+        // 检查事件目标或当前聚焦元素是否为下拉菜单触发器
         const isFromDropdownTrigger =
           target?.getAttribute('data-slot') === 'dropdown-menu-trigger' ||
           activeElement?.getAttribute('data-slot') ===
@@ -101,17 +103,17 @@ export function DataTableBulkActions<TData>({
           target?.closest('[data-slot="dropdown-menu-trigger"]') ||
           activeElement?.closest('[data-slot="dropdown-menu-trigger"]')
 
-        // Check if the focused element is inside dropdown content (which is portaled)
+        // 检查聚焦元素是否在下拉菜单内容中（通过 portal 渲染）
         const isFromDropdownContent =
           activeElement?.closest('[data-slot="dropdown-menu-content"]') ||
           target?.closest('[data-slot="dropdown-menu-content"]')
 
         if (isFromDropdownTrigger || isFromDropdownContent) {
-          // Escape was meant for the dropdown - don't clear selection
+          // Escape 是用于关闭下拉菜单的 - 不清除选择
           return
         }
 
-        // Escape was meant for the toolbar - clear selection
+        // Escape 是用于工具栏的 - 清除选择
         event.preventDefault()
         handleClearSelection()
         break

@@ -35,17 +35,17 @@ type DataTableProps = {
 }
 
 export function TasksTable({ data }: DataTableProps) {
-  // Local UI-only states
+  // 本地仅 UI 状态
   const [rowSelection, setRowSelection] = useState({})
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
 
-  // Local state management for table (uncomment to use local-only state, not synced with URL)
+  // 本地状态管理（取消注释以使用仅本地状态，不与 URL 同步）
   // const [globalFilter, onGlobalFilterChange] = useState('')
   // const [columnFilters, onColumnFiltersChange] = useState<ColumnFiltersState>([])
   // const [pagination, onPaginationChange] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
 
-  // Synced with URL states (updated to match route search schema defaults)
+  // 与 URL 同步的状态（已更新以匹配路由搜索 schema 默认值）
   const {
     globalFilter,
     onGlobalFilterChange,
@@ -107,7 +107,7 @@ export function TasksTable({ data }: DataTableProps) {
   return (
     <div
       className={cn(
-        'max-sm:has-[div[role="toolbar"]]:mb-16', // Add margin bottom to the table on mobile when the toolbar is visible
+        'max-sm:has-[div[role="toolbar"]]:mb-16', // 移动端工具栏可见时为表格添加底部边距
         'flex flex-1 flex-col gap-4'
       )}
     >

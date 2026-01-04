@@ -13,9 +13,9 @@ import { handleServerError } from '@/lib/handle-server-error'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
-// Generated Routes
+// 自动生成的路由
 import { routeTree } from './routeTree.gen'
-// Styles
+// 样式
 import './styles/index.css'
 
 const queryClient = new QueryClient({
@@ -59,7 +59,7 @@ const queryClient = new QueryClient({
         }
         if (error.response?.status === 500) {
           toast.error('Internal Server Error!')
-          // Only navigate to error page in production to avoid disrupting HMR in development
+          // 仅在生产环境跳转到错误页面，避免影响开发环境的 HMR
           if (import.meta.env.PROD) {
             router.navigate({ to: '/500' })
           }
@@ -72,7 +72,7 @@ const queryClient = new QueryClient({
   })
 })
 
-// Create a new router instance
+// 创建路由实例
 const router = createRouter({
   routeTree,
   context: { queryClient },
@@ -80,14 +80,14 @@ const router = createRouter({
   defaultPreloadStaleTime: 0
 })
 
-// Register the router instance for type safety
+// 注册路由实例以获得类型安全
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
   }
 }
 
-// Render the app
+// 渲染应用
 const rootElement = document.getElementById('root') as HTMLElement
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)

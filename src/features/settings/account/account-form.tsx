@@ -54,7 +54,7 @@ const accountFormSchema = z.object({
 
 type AccountFormValues = z.infer<typeof accountFormSchema>
 
-// This can come from your database or API.
+// 这些数据可以来自你的数据库或 API
 const defaultValues: Partial<AccountFormValues> = {
   name: ''
 }
