@@ -8,8 +8,12 @@ const config: KnipConfig = {
     'src/**/data/schema.ts',
     'src/lib/api/**',
     'src/i18n/**',
-    'build/**'
+    'build/**',
+    'coverage/**'
   ],
+  vitest: {
+    entry: ['src/test/test-utils.tsx']
+  },
   ignoreBinaries: ['open']
 }
 

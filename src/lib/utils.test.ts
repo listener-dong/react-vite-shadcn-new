@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { cn, getPageNumbers } from './utils'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { cn, getPageNumbers, sleep } from './utils'
 
 describe('cn', () => {
   it('应该合并类名', () => {
@@ -32,5 +32,57 @@ describe('getPageNumbers', () => {
 
   it('当前页靠近结尾时应正确显示省略号', () => {
     expect(getPageNumbers(9, 10)).toEqual([1, '...', 7, 8, 9, 10])
+  })
+})
+
+describe('sleep', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('默认应该等待 1000ms', async () => {
+    const promise = sleep()
+
+    // 等待 999ms，promise 应该还没有 resolve
+    vi.advanceTimersByTime(999)
+    let resolved = false
+    promise.then(() => {
+      resolved = true
+    })
+
+    // 使用 await 来等待微任务
+    await Promise.resolve()
+    expect(resolved).toBe(false)
+
+    // 再等待 1ms，promise 应该 resolve
+    vi.advanceTimersByTime(1)
+    await Promise.resolve()
+    expect(resolved).toBe(true)
+  })
+
+  it('应该接受自定义的等待时间', async () => {
+    const promise = sleep(500)
+
+    vi.advanceTimersByTime(499)
+    let resolved = false
+    promise.then(() => {
+      resolved = true
+    })
+
+    await Promise.resolve()
+    expect(resolved).toBe(false)
+
+    vi.advanceTimersByTime(1)
+    await Promise.resolve()
+    expect(resolved).toBe(true)
+  })
+
+  it('应该返回 Promise', () => {
+    const result = sleep(100)
+    expect(result).toBeInstanceOf(Promise)
   })
 })

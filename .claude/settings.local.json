@@ -12,7 +12,8 @@
       "Bash(pnpm exec husky init:*)",
       "Bash(pnpm exec commitlint:*)",
       "Bash(pnpm test:*)",
-      "Bash(pnpm format:*)"
+      "Bash(pnpm format:*)",
+      "Bash(pnpm test:coverage:*)"
     ]
   }
 }
