@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Fragment } from 'react/jsx-runtime'
 import { format } from 'date-fns'
 import {
@@ -41,28 +41,36 @@ export function Chats() {
     useState(false)
 
   // 根据搜索条件过滤数据
-  const filteredChatList = conversations.filter(({ fullName }) =>
-    fullName.toLowerCase().includes(search.trim().toLowerCase())
+  const filteredChatList = useMemo(
+    () =>
+      conversations.filter(({ fullName }) =>
+        fullName.toLowerCase().includes(search.trim().toLowerCase())
+      ),
+    [search]
   )
 
-  const currentMessage = selectedUser?.messages.reduce(
-    (acc: Record<string, Convo[]>, obj) => {
-      const key = format(obj.timestamp, 'd MMM, yyyy')
+  const currentMessage = useMemo(
+    () =>
+      selectedUser?.messages.reduce((acc: Record<string, Convo[]>, obj) => {
+        const key = format(obj.timestamp, 'd MMM, yyyy')
 
-      // 如果该分类的数组不存在则创建
-      if (!acc[key]) {
-        acc[key] = []
-      }
+        // 如果该分类的数组不存在则创建
+        if (!acc[key]) {
+          acc[key] = []
+        }
 
-      // 将当前对象添加到数组中
-      acc[key].push(obj)
+        // 将当前对象添加到数组中
+        acc[key].push(obj)
 
-      return acc
-    },
-    {}
+        return acc
+      }, {}),
+    [selectedUser]
   )
 
-  const users = conversations.map(({ messages, ...user }) => user)
+  const users = useMemo(
+    () => conversations.map(({ messages, ...user }) => user),
+    []
+  )
 
   return (
     <>
